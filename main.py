@@ -1,7 +1,7 @@
 import json
 import os
 from urllib.request import Request,urlopen
-N, MAN, KING, ADV, CENTER, HOME = 12000, 100, 150, 3, 3, 5
+N, MAN, KING, ADV, CENTER, HOME = 16000, 100, 150, 4, 3, 5
 X = [2*(i%4)+i//4%2 for i in range(32)]
 SQ = ["abcdefgh"[x]+str(i//4+1) for i,x in enumerate(X)]
 COLOR = (0,1,1,2,2)
