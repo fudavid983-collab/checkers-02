@@ -1,7 +1,7 @@
 import json
 import os
 from urllib.request import Request,urlopen
-N, MAN, KING, ADV, CENTER, HOME = 16000, 100, 150, 4, 3, 5
+N, MAN, KING, ADV, CENTER, HOME = 16000, 100, 150, 4, 3, 6
 X = [2*(i%4)+i//4%2 for i in range(32)]
 SQ = ["abcdefgh"[x]+str(i//4+1) for i,x in enumerate(X)]
 COLOR = (0,1,1,2,2)
@@ -80,7 +80,7 @@ def choose(pos,legal=None):
     moves = root[:] if not ply else gen(b,s,d<=0)
     if moves is None:
       v = sum(PST[p,i]*(1 if p<3 else -1) for i,p in enumerate(b) if p)
-      v += (b.count(1)+b.count(2)-b.count(3)-b.count(4))*8
+      v += (b.count(1)+b.count(2)-b.count(3)-b.count(4))*10
       return v if s==1 else -v
     if not moves:
       return ply-9000
